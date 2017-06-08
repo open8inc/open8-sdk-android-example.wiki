@@ -1,4 +1,4 @@
-# Getting Started
+# Preparation
 1. Initialize the SDK when the app is launched. This need to be done once only in the entire app life cycle.
 
     ```java
@@ -40,4 +40,23 @@
         broadcaster.onActivityResumed();
     }
     ```
-4. 
+
+# RecyclerView Adapter
+1. For each ad item, create a new InFeedAdPresenter.    
+    ```java
+    private HashMap<Integer, InFeedAdPresenter> positionToPresenterMap;
+    //For logging purpose only. True if the items in the recycler view are removable.
+    private Boolean cellRemovable = false;
+    //Enable developer to choose what type of ad to be displayed.
+    private String area = "area";
+
+    InFeedAdAdapter(int nrOfArticles, int[] adPosition, InFeedAdManager adManager, AdActivityLifeCycleBroadcaster broadcaster) {
+        //...
+        for (int pos: adPosition) {
+            InFeedAdPresenter presenter = adManager.newPresenter(cellRemovable, area);
+            //positionToPresenterMap.put(adManager.newPresenter(cellRemovable)) if you don't wish to specify an area
+            positionToPresenterMap.put(pos, presenter);   
+            presenter.requestAd();
+        }
+    }
+    ```
