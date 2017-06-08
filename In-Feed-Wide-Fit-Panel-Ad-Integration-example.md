@@ -54,9 +54,44 @@
         //...
         for (int pos: adPosition) {
             InFeedAdPresenter presenter = adManager.newPresenter(cellRemovable, area);
-            //positionToPresenterMap.put(adManager.newPresenter(cellRemovable)) if you don't wish to specify an area
+            //adManager.newPresenter(cellRemovable) if you don't wish to specify an area
             positionToPresenterMap.put(pos, presenter);   
             presenter.requestAd();
         }
     }
+    ```
+
+2. Create the InFeedAdView holder and register the view as a listener to the life cycle broadcaster. presenter.requestAd() will start requesting ad from the ad server in the background.
+    ```java
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        //...
+        InFeedWideFitPanelView inFeedWideFitPanelView = new InFeedWideFitPanelView(parent.getContext(), null);
+        AdViewHolder vh = new AdViewHolder(inFeedWideFitPanelView);
+        broadcaster.registerListener(inFeedWideFitPanelView);
+        //... 
+    }
+
+    private static class AdViewHolder extends RecyclerView.ViewHolder {
+        InFeedWideFitPanelView adView;
+        AdViewHolder(InFeedWideFitPanelView v) {
+            super(v);
+            adView = v;
+        }
+    }
+    ```
+3. Set the view as a listener for InFeedAdPresenter on binding. If ad is already available, it will be rendered immediately. Otherwise the view will be hidden until the ad is available.
+    ```java
+    @Override
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+        //...
+        AdViewHolder adViewHolder = (AdViewHolder) holder;
+        positionToPresenterMap.get(position).setOnAdAvailableListener(adViewHolder.adView);
+        //...
+    }
+    ```
+# RecyclerView
+1. As of the current version of the SDK, ad view recycling is not supported. Turn off recycling for ad view as follows:
+    ```java
+    recylclerView.getRecycledViewPool().setMaxRecycledViews(AD_VIEW_TYPE, 0);
     ```
