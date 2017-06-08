@@ -42,7 +42,7 @@
     ```
 
 # RecyclerView Adapter
-1. For each ad item, create a new InFeedAdPresenter.    
+1. For each ad item, create a new InFeedAdPresenter. presenter.requestAd() will start requesting ad from the ad server in the background.
     ```java
     private HashMap<Integer, InFeedAdPresenter> positionToPresenterMap;
     //For logging purpose only. True if the items in the recycler view are removable.
@@ -61,7 +61,7 @@
     }
     ```
 
-2. Create the InFeedAdView holder and register the view as a listener to the life cycle broadcaster. presenter.requestAd() will start requesting ad from the ad server in the background.
+2. Create the InFeedAdView holder and register the view as a listener to the life cycle broadcaster.
     ```java
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
