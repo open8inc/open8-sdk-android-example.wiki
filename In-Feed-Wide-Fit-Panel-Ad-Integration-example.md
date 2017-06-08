@@ -11,3 +11,33 @@
         //...
     }
     ```
+
+2. On the activity/fragment where the feeds are displayed, instantiate an InFeedAdManager and AdActivityLifeCycleBroadcaster. Register the ad manager as a listener.
+
+    ```java
+    AdActivityLifeCycleBroadcaster broadcaster;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        broadcaster = new AdActivityLifeCycleBroadcaster();
+        InFeedAdManager adManager = new InFeedAdManager();
+        broadcaster.registerListener(adManager);
+        //...
+    }
+    ````
+3. Remember to broadcast the pause and resume events.
+    ```java
+    @Override
+    public void onPause() {
+        super.onPause();
+        broadcaster.onActivityPaused();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        broadcaster.onActivityResumed();
+    }
+    ```
+4. 
