@@ -90,8 +90,9 @@
         //...
     }
     ```
-# RecyclerView
+# Known Limitations
 1. As of the current version of the SDK, ad view recycling is not supported. Turn off recycling for ad view as follows:
     ```java
     recylclerView.getRecycledViewPool().setMaxRecycledViews(AD_VIEW_TYPE, 0);
     ```
+2. An instance of MediaPlayer is created for each Ad, which will increase the memory consumption as more ads are added. Each ad will also resulted in more data consumption due to video preparation.
