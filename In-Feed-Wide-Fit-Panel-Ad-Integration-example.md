@@ -80,7 +80,14 @@
         }
     }
     ```
-3. Set the view as a listener for InFeedAdPresenter on binding. If ad is already available, it will be rendered immediately. Otherwise the view will be hidden until the ad is available.
+3. (Optional) If you wish to customize your view, uncomment the following codes:
+    ```java
+    float fontSize = parent.getContext().getResources().getDimension(R.dimen.custom_size);
+    inFeedWideFitPanelView.customizeDescription(new O8Font(Typeface.SANS_SERIF, Color.BLUE, fontSize));
+    inFeedWideFitPanelView.customizeLandingPageButton(new O8Font(Typeface.SANS_SERIF, Color.RED, fontSize));
+    inFeedWideFitPanelView.customizeTitle(new O8Font(Typeface.SANS_SERIF, Color.GREEN, fontSize))
+    ```
+4. Set the view as a listener for InFeedAdPresenter on binding. If ad is already available, it will be rendered immediately. Otherwise the view will be hidden until the ad is available.
     ```java
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
