@@ -1,4 +1,4 @@
-# Preparation
+# Initialization
 1. Initialize the SDK when the app is launched. This need to be done once only in the entire app life cycle.
 
     ```java
