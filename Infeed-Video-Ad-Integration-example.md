@@ -1,3 +1,12 @@
+# Summary
+1. Initialize the SDK.
+
+2. Request ad in background using AdPresenter.
+
+3. Create a view holder for infeed ad view.
+
+4. Display the requested ad on binding.
+
 # Initialization
 1. Initialize the SDK when the app is launched. This need to be done once only in the entire app life cycle.
 
