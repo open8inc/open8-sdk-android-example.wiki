@@ -20,12 +20,14 @@
         //...
     }
     ```
-2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object.
+2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. Enabling data saving mode will block ad request when the user is not on WiFi. Enabling Chrome Custom Tab will make the ad open all external link using Chrome Custom Tab instead of external web browser.
 
     ```java
     O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
     O8Agent.getInstance().init(getApplicationContext(), "your app key here", config);
     ```
+
+
 3. On the activity/fragment where the feeds are displayed, instantiate an InFeedAdManager and AdActivityLifeCycleBroadcaster. Register the ad manager as a listener.
 
     ```java
