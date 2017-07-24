@@ -14,14 +14,19 @@
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        O8Agent.getInstance().init(getApplicationContext(), "your app id");
+        O8Agent.getInstance().init(getApplicationContext(), "your app key here");
         setContentView(R.layout.main_demo_page);
 
         //...
     }
     ```
+2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object.
 
-2. On the activity/fragment where the feeds are displayed, instantiate an InFeedAdManager and AdActivityLifeCycleBroadcaster. Register the ad manager as a listener.
+    ```java
+    O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
+    O8Agent.getInstance().init(getApplicationContext(), "your app key here", config);
+    ```
+3. On the activity/fragment where the feeds are displayed, instantiate an InFeedAdManager and AdActivityLifeCycleBroadcaster. Register the ad manager as a listener.
 
     ```java
     AdActivityLifeCycleBroadcaster broadcaster;
@@ -35,7 +40,7 @@
         //...
     }
     ````
-3. Remember to broadcast the pause and resume events.
+4. Remember to broadcast the pause and resume events.
     ```java
     @Override
     public void onPause() {
