@@ -20,7 +20,7 @@
         //...
     }
     ```
-2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Configurable Behaviour](#configurable-behaviour)
+2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Optional Configuration](#optional-configuration).
 
     ```java
     O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
@@ -113,7 +113,7 @@
         //...
     }
     ```
-# Configurable Behaviour
+# Optional Configuration
 * Data Saving Mode
   
   By default, ad request will always be initiated regardless of whether the user is on WiFi or on mobile 
