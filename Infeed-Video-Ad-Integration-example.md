@@ -20,7 +20,7 @@
         //...
     }
     ```
-2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. Enabling data saving mode will block ad request when the user is not on WiFi. Enabling Chrome Custom Tab will make the ad open all external link using Chrome Custom Tab instead of external web browser.
+2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Configurable Behaviour](#configurable-behaviour)
 
     ```java
     O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
@@ -113,6 +113,17 @@
         //...
     }
     ```
+# Configurable Behaviour
+* Data Saving Mode
+  
+  By default, ad request will always be initiated regardless of whether the user is on WiFi or on mobile 
+  network. If data saving mode is enabled, then the ad will only be requested if the user is on WiFi.
+
+* Chrome Custom Tab
+
+  By default, external browser will be launched whenever a user click on a link on the ad. If Chrome Custom Tab 
+  is enabled, the link will be launched in Chrome Custom Tab instead.
+
 # Known Limitations
 1. As of the current version of the SDK, ad view recycling is not supported. Turn off recycling for ad view as follows:
     ```java
