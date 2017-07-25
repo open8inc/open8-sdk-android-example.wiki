@@ -20,7 +20,7 @@
         //...
     }
     ```
-2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Optional Configuration](#%E8%A8%AD%E5%AE%9A%E5%8F%AF%E8%83%BD%E3%81%AA%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3).
+2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Optional Configuration](#optional-configuration).
 
     ```java
     O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
