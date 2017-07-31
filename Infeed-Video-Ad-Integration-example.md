@@ -23,7 +23,7 @@
 2. (Optional) Non-default behaviour can be achieved by initializing O8Agent with an O8Config object. For more information on configurable behaviour, please refer to [Optional Configuration](#optional-configuration).
 
     ```java
-    O8Config config = new O8Config.Builder().enableDataSavingMode().enableChromeCustomTab().build();
+    O8Config config = new O8Config.Builder().build();
     O8Agent.getInstance().init(getApplicationContext(), "your app key here", config);
     ```
 
@@ -63,14 +63,13 @@
     private HashMap<Integer, InFeedAdPresenter> positionToPresenterMap;
     //For logging purpose only. True if the items in the recycler view are removable.
     private Boolean cellRemovable = false;
-    //Enable developer to choose what type of ad to be displayed.
-    private String area = "area";
 
     InFeedAdAdapter(int nrOfArticles, int[] adPosition, InFeedAdManager adManager, AdActivityLifeCycleBroadcaster broadcaster) {
         //...
         for (int pos: adPosition) {
-            InFeedAdPresenter presenter = adManager.newPresenter(cellRemovable, area);
-            //adManager.newPresenter(cellRemovable) if you don't wish to specify an area
+            InFeedAdPresenter presenter = adManager.newPresenter(cellRemovable);
+            //If you are given an area from OPEN8.
+            //InFeedAdPresenter presenter = adManager.newPresenter(cellRemovable, "area name");
             positionToPresenterMap.put(pos, presenter);   
             presenter.requestAd();
         }
@@ -118,11 +117,17 @@
   
   By default, ad request will always be initiated regardless of whether the user is on WiFi or on mobile 
   network. If data saving mode is enabled, then the ad will only be requested if the user is on WiFi.
+  ```java
+  O8Config config = new O8Config.Builder().enableDataSavingMode().build();
+  ```
 
 * Chrome Custom Tab
 
   By default, external browser will be launched whenever a user click on a link on the ad. If Chrome Custom Tab 
   is enabled, the link will be launched in Chrome Custom Tab instead.
+  ```java
+  O8Config config = new O8Config.Builder().enableChromeCustomTab().build();
+  ```
 
 # Known Limitations
 1. As of the current version of the SDK, ad view recycling is not supported. Turn off recycling for ad view as follows:
