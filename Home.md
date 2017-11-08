@@ -13,13 +13,16 @@ Android API level 16 (version 4.1 Jelly Bean) 以降
 
     allprojects {
         repositories {
-            maven { url 'https://dl.bintray.com/open8inc/Open8AdSDK' }
+            maven { url "https://dl.bintray.com/open8inc/Open8AdSDK" }
+            maven { url "https://maven.google.com" }
         }
     }
 
     dependencies {
-        compile 'com.open8.sdklib:open8-sdk:0.1.1'
+        compile 'com.open8.sdklib:open8-sdk:x.x.x'
     }    
+
+※ x.x.xの部分はバージョン番号で置き換えて下さい。例）1.0.0
 
 ## インフィード広告導入手順
 [[日本語|インフィード型動画広告]] | [[英語|Infeed Video Ad Integration example]]
